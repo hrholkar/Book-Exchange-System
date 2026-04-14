@@ -1,0 +1,7 @@
+com\bookexchange\BookExchangeApplication.class
+com\bookexchange\DBConnection.class
+com\bookexchange\ListingController.class
+com\bookexchange\ViewBooksController.class
+com\bookexchange\AddBookController.class
+com\bookexchange\DeleteController.class
+com\bookexchange\UpdateController.class

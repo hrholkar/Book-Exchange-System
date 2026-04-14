@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Book — Book Exchange</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f7fb;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 35px 40px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            width: 420px;
+        }
+
+        .card h2 {
+            font-size: 1.6rem;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 5px;
+            margin-top: 16px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            outline: none;
+            background: #fff;
+            transition: 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: #4c51bf;
+            box-shadow: 0 0 0 2px rgba(76,81,191,0.1);
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px;
+            background: #4c51bf;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #3c3ca8;
+        }
+
+        .back-btn {
+            flex: 1;
+            padding: 10px;
+            background: #edf2f7;
+            color: #4a5568;
+            border-radius: 6px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            background: #e2e8f0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>📖 Add Book</h2>
+    <p class="subtitle">Add a new book to the system</p>
+
+    <form action="/addBook" method="post">
+
+        <label>Book ID</label>
+        <input type="number" name="book_id" placeholder="e.g. 201" required>
+
+        <label>Book Title</label>
+        <input type="text" name="title" placeholder="e.g. Wings of Fire" required>
+
+        <label>Author Name</label>
+        <input type="text" name="author" placeholder="e.g. A.P.J. Abdul Kalam" required>
+
+        <label>Genre</label>
+        <select name="genre" required>
+            <option value="">Select Genre</option>
+            <option>Fiction</option>
+            <option>Non-Fiction</option>
+            <option>Science</option>
+            <option>Technology</option>
+        </select>
+
+        <div class="btn-row">
+            <a class="back-btn" href="/index.html">← Back</a>
+            <button type="submit">Add Book</button>
+        </div>
+
+    </form>
+</div>
+
+</body>
+</html>

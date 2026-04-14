@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Book Exchange</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial;
+            background: #f5f7fb;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #2d3748;
+            font-size: 2.2rem;
+            margin-bottom: 6px;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            max-width: 700px;
+            width: 90%;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 22px;
+            text-align: center;
+            text-decoration: none;
+            color: #2d3748;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            transition: all 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .title {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .desc {
+            font-size: 0.8rem;
+            color: #718096;
+            margin-top: 4px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #a0aec0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .card-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>📚 Online Book Exchange</h1>
+        <p>Simple DBMS Project using Spring Boot & PostgreSQL</p>
+    </div>
+
+    <div class="card-container">
+
+        <a class="card" href="/addUser.html">
+            <div class="icon">👤</div>
+            <div class="title">Add User</div>
+            <div class="desc">Register new user</div>
+        </a>
+
+        <a class="card" href="/addBook.html">
+            <div class="icon">📖</div>
+            <div class="title">Add Book</div>
+            <div class="desc">Add books to system</div>
+        </a>
+
+        <a class="card" href="/listing.html">
+            <div class="icon">📋</div>
+            <div class="title">Create Listing</div>
+            <div class="desc">List book for exchange</div>
+        </a>
+
+        <a class="card" href="/viewBooks.html">
+            <div class="icon">🔍</div>
+            <div class="title">View Books</div>
+            <div class="desc">Browse all books</div>
+        </a>
+
+        <a class="card" href="/update.html">
+            <div class="icon">✏️</div>
+            <div class="title">Update Record</div>
+            <div class="desc">Modify data</div>
+        </a>
+
+        <a class="card" href="/delete.html">
+            <div class="icon">🗑️</div>
+            <div class="title">Delete Record</div>
+            <div class="desc">Remove entries</div>
+        </a>
+
+    </div>
+
+    <div class="footer">
+        © 2026 Book Exchange Project
+    </div>
+
+</body>
+</html>

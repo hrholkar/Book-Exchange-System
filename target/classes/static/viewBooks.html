@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"> <!-- 🔥 FIX: ensures emoji works -->
+    <title>View Books</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial;
+            background: #f5f7fb;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+            color: #4c51bf;
+        }
+
+        table {
+            margin: 30px auto;
+            border-collapse: collapse;
+            width: 85%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #4CAF50;
+            color: white;
+            font-size: 16px;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;  /* 🔥 zebra striping */
+        }
+
+        tr:hover {
+            background: #eef2ff;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #4c51bf;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .back-btn:hover {
+            background: #3737b8;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>📚 Book List</h1>
+
+<table id="bookTable">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Genre</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Data will come here -->
+    </tbody>
+</table>
+
+<a href="index.html" class="back-btn">← Back to Home</a>
+
+<script>
+fetch("/viewBooks")
+.then(response => response.json())
+.then(data => {
+    let tbody = document.querySelector("#bookTable tbody");
+
+    data.forEach(book => {
+        let row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${book.book_id}</td>
+            <td>${book.title}</td>
+            <td>${book.author}</td>
+            <td>${book.genre}</td>
+        `;
+
+        tbody.appendChild(row);
+    });
+})
+.catch(error => {
+    console.error("Error:", error);
+    alert("Failed to load data");
+});
+</script>
+
+</body>
+</html>

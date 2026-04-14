@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Record — Book Exchange</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f7fb;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            color: #2d3748;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-top: 5px;
+        }
+
+        .section-wrapper {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 25px 30px;
+            border-radius: 14px;
+            width: 320px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            font-size: 1.2rem;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .warning {
+            font-size: 0.8rem;
+            color: #e53e3e;
+            background: #fff5f5;
+            padding: 8px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 6px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #e53e3e;
+            box-shadow: 0 0 0 2px rgba(229,62,62,0.1);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            background: #e53e3e;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #c53030;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            color: #4c51bf;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>🗑️ Delete Records</h1>
+    <p>Remove books or users permanently</p>
+</div>
+
+<div class="section-wrapper">
+
+    <!-- DELETE BOOK -->
+    <div class="card">
+        <h2>📖 Delete Book</h2>
+
+        <div class="warning">
+            ⚠ This action cannot be undone
+        </div>
+
+        <form action="/deleteBook" method="post">
+            <input type="number" name="book_id" placeholder="Enter Book ID" required>
+            <button type="submit">Delete Book</button>
+        </form>
+    </div>
+
+    <!-- DELETE USER -->
+    <div class="card">
+        <h2>👤 Delete User</h2>
+
+        <div class="warning">
+            ⚠ This will remove all related listings
+        </div>
+
+        <form action="/deleteUser" method="post">
+            <input type="number" name="user_id" placeholder="Enter User ID" required>
+            <button type="submit">Delete User</button>
+        </form>
+    </div>
+
+</div>
+
+<a class="back-link" href="/index.html">← Back to Home</a>
+
+</body>
+</html>

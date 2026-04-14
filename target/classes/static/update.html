@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Record — Book Exchange</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f7fb;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            color: #2d3748;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-top: 5px;
+        }
+
+        .section-wrapper {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 25px 30px;
+            border-radius: 14px;
+            width: 350px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            font-size: 1.2rem;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: #4c51bf;
+            box-shadow: 0 0 0 2px rgba(76,81,191,0.1);
+        }
+
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            background: #4c51bf;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #3c3ca8;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            color: #4c51bf;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>✏️ Update Records</h1>
+    <p>Modify existing book or user details</p>
+</div>
+
+<div class="section-wrapper">
+
+    <!-- BOOK UPDATE -->
+    <div class="card">
+        <h2>📖 Update Book</h2>
+
+        <form action="/updateBook" method="post">
+
+            <input type="number" name="book_id" placeholder="Book ID" required>
+            <input type="text" name="title" placeholder="New Title">
+            <input type="text" name="author" placeholder="New Author">
+
+            <select name="genre">
+                <option value="">Select Genre</option>
+                <option>Fiction</option>
+                <option>Science</option>
+                <option>Technology</option>
+            </select>
+
+            <button type="submit">Update Book</button>
+        </form>
+    </div>
+
+    <!-- USER UPDATE -->
+    <div class="card">
+        <h2>👤 Update User</h2>
+
+        <form action="/updateUser" method="post">
+
+            <input type="number" name="user_id" placeholder="User ID" required>
+            <input type="text" name="name" placeholder="New Name">
+            <input type="email" name="email" placeholder="New Email">
+            <input type="text" name="phone" placeholder="New Phone">
+
+            <button type="submit">Update User</button>
+        </form>
+    </div>
+
+</div>
+
+<a class="back-link" href="/index.html">← Back to Home</a>
+
+</body>
+</html>
